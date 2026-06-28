@@ -1,0 +1,100 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Course {
+  id          String   @id @default(cuid())
+  name        String
+  track       String   // "IELTS" | "JEE / NEET" | "UPSC"
+  description String
+  duration    String   // "8 weeks", "1 year"
+  mode        String   // "Online" | "Offline" | "Hybrid"
+  price       Int      // INR, e.g. 24000
+  rating      Float    @default(5.0)
+  seats       Int      @default(30)
+  badge       String?  // "Most popular", "Top rated"
+  createdAt   DateTime @default(now())
+}
+
+model Teacher {
+  id          String   @id @default(cuid())
+  name        String
+  title       String   // designation
+  track       String
+  subjects    String   // JSON-encoded array, e.g. '["Writing","Speaking"]'
+  experience  String   // "12 yrs"
+  credential  String   // "Ex-British Council examiner"
+  photoUrl    String?
+  createdAt   DateTime @default(now())
+}
+
+model Location {
+  id        String  @id @default(cuid())
+  city      String  // "Delhi — Connaught Place"
+  address   String
+  phone     String
+  hours     String  // "Mon–Sat, 8am–9pm"
+  flagship  Boolean @default(false)
+}
+
+model Enquiry {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  track     String
+  message   String
+  createdAt DateTime @default(now())
+  handled   Boolean  @default(false)
+}
+
+model AdminUser {
+  id           String @id @default(cuid())
+  email        String @unique
+  passwordHash String
+}
+
+model SiteSettings {
+  id String @id
+
+  brandPrimary  String @default("Apex")
+  brandAccent   String @default("Academy")
+  logoLetter    String @default("A")
+
+  heroPill         String @default("Admissions open · 2026 batches")
+  heroHeadline1    String @default("Toppers aren't born.")
+  heroHeadline2    String @default("They're coached.")
+  heroDescription  String @default("From band scores to AIRs — Apex Academy pairs rigorous IELTS, JEE-NEET and UPSC programs with mentors who've cleared them.")
+
+  stat1Value String @default("27,000+")
+  stat1Label String @default("Students mentored")
+  stat2Value String @default("94%")
+  stat2Label String @default("Selection rate")
+  stat3Value String @default("180+")
+  stat3Label String @default("Expert faculty")
+  stat4Value String @default("12 yrs")
+  stat4Label String @default("Of results")
+
+  coursesEyebrow     String @default("Programs")
+  coursesTitle       String @default("Courses built around exams, not chapters")
+  coursesDescription String @default("Every program is reverse-engineered from the latest exam pattern — with mock tests, doubt-clearing and mentor reviews baked in.")
+
+  facultyEyebrow     String @default("Faculty")
+  facultyTitle       String @default("Learn from people who've cleared the exam")
+  facultyDescription String @default("Ex-examiners, IIT & AIIMS alumni, and rank-holders who teach the way the exam actually tests you.")
+
+  locationsEyebrow     String @default("Locations")
+  locationsTitle       String @default("Three campuses. One standard of excellence.")
+  locationsDescription String @default("Walk into any branch for a counselling session, or join the same classes live online.")
+
+  footerDescription String @default("From band scores to AIRs — coaching that's reverse-engineered from how exams actually test.")
+  contactEmail      String @default("hello@apexacademy.in")
+  contactPhone      String @default("+91 98100 11223")
+  contactAddress    String @default("Connaught Place, New Delhi")
+
+  updatedAt DateTime @updatedAt
+}
