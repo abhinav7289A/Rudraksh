@@ -179,9 +179,7 @@ async function main() {
 
   // Teachers (JSON-encode subjects for SQLite)
   for (const t of teachers) {
-    await prisma.teacher.create({
-      data: { ...t, subjects: JSON.stringify(t.subjects) },
-    });
+    await prisma.teacher.create({ data: t });
   }
   console.log(`  ✓ ${teachers.length} teachers`);
 

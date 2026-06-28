@@ -3,7 +3,7 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
@@ -26,7 +26,7 @@ model Teacher {
   name        String
   title       String   // designation
   track       String
-  subjects    String   // JSON-encoded array, e.g. '["Writing","Speaking"]'
+  subjects    String[]   // JSON-encoded array, e.g. '["Writing","Speaking"]'
   experience  String   // "12 yrs"
   credential  String   // "Ex-British Council examiner"
   photoUrl    String?

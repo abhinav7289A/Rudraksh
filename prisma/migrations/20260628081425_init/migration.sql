@@ -1,6 +1,72 @@
 -- CreateTable
+CREATE TABLE "Course" (
+    "id" TEXT NOT NULL,
+    "name" TEXT NOT NULL,
+    "track" TEXT NOT NULL,
+    "description" TEXT NOT NULL,
+    "duration" TEXT NOT NULL,
+    "mode" TEXT NOT NULL,
+    "price" INTEGER NOT NULL,
+    "rating" DOUBLE PRECISION NOT NULL DEFAULT 5.0,
+    "seats" INTEGER NOT NULL DEFAULT 30,
+    "badge" TEXT,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "Course_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "Teacher" (
+    "id" TEXT NOT NULL,
+    "name" TEXT NOT NULL,
+    "title" TEXT NOT NULL,
+    "track" TEXT NOT NULL,
+    "subjects" TEXT[],
+    "experience" TEXT NOT NULL,
+    "credential" TEXT NOT NULL,
+    "photoUrl" TEXT,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "Teacher_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "Location" (
+    "id" TEXT NOT NULL,
+    "city" TEXT NOT NULL,
+    "address" TEXT NOT NULL,
+    "phone" TEXT NOT NULL,
+    "hours" TEXT NOT NULL,
+    "flagship" BOOLEAN NOT NULL DEFAULT false,
+
+    CONSTRAINT "Location_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "Enquiry" (
+    "id" TEXT NOT NULL,
+    "name" TEXT NOT NULL,
+    "email" TEXT NOT NULL,
+    "track" TEXT NOT NULL,
+    "message" TEXT NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "handled" BOOLEAN NOT NULL DEFAULT false,
+
+    CONSTRAINT "Enquiry_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "AdminUser" (
+    "id" TEXT NOT NULL,
+    "email" TEXT NOT NULL,
+    "passwordHash" TEXT NOT NULL,
+
+    CONSTRAINT "AdminUser_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
 CREATE TABLE "SiteSettings" (
-    "id" TEXT NOT NULL PRIMARY KEY,
+    "id" TEXT NOT NULL,
     "brandPrimary" TEXT NOT NULL DEFAULT 'Apex',
     "brandAccent" TEXT NOT NULL DEFAULT 'Academy',
     "logoLetter" TEXT NOT NULL DEFAULT 'A',
@@ -29,5 +95,10 @@ CREATE TABLE "SiteSettings" (
     "contactEmail" TEXT NOT NULL DEFAULT 'hello@apexacademy.in',
     "contactPhone" TEXT NOT NULL DEFAULT '+91 98100 11223',
     "contactAddress" TEXT NOT NULL DEFAULT 'Connaught Place, New Delhi',
-    "updatedAt" DATETIME NOT NULL
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "SiteSettings_pkey" PRIMARY KEY ("id")
 );
+
+-- CreateIndex
+CREATE UNIQUE INDEX "AdminUser_email_key" ON "AdminUser"("email");
